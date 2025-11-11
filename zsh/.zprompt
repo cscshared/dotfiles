@@ -77,9 +77,13 @@ first_row_functions+=(promptCwd)
 
 export VIRTUAL_ENV_DISABLE_PROMPT=yes
 promptVenv () {
-    if [[ -n $VIRTUAL_ENV ]]; then
-        local venv=$(basename $VIRTUAL_ENV)
-        print "$venv"
+    if [[ -n $VIRTUAL_ENV_PROMPT ]]; then
+        print "${VIRTUAL_ENV_PROMPT}"
+    else
+        if [[ -n $VIRTUAL_ENV ]] ; then
+            local venv=$(basename $VIRTUAL_ENV)
+            print "$venv"
+        fi
     fi
 }
 first_row_functions+=(promptVenv)
@@ -174,7 +178,7 @@ prompt () {
         (( flen += ${#current} ))
         first_row+="${border_color}━━${reset_color}"
         (( flen += 2 ))
-    fi 
+    fi
     current="$(promptGit)"
     if [[ -n $current ]] ; then
         first_row+=" [${blue}$current${reset_color}] "
@@ -187,7 +191,7 @@ prompt () {
             (( flen += ${#current} ))
         fi
     fi
-    
+
     integer sdashes=1
     integer slen=1
     current="$(promptEnv)"
@@ -254,7 +258,7 @@ rprompt () {
 #     if [[ "$uniqs" == "0" ]]; then
 #         return
 #     fi
-# 
+#
 #     if [[ $#last_status > 1 ]]; then
 #         local plural="es"
 #     else

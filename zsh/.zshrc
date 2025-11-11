@@ -7,7 +7,7 @@
 
 fpath=(~/.zsh.d/functions $fpath)
 autoload -U ~/.zsh.d/functions/*(:t)
-plugins=(aws django fabric git yum docker docker-compose docker-machine)
+plugins=(aws django fabric git yum docker docker-compose docker-machine nvm)
 source ~/.zsh.d/syntax-highlighting/zsh-syntax-highlighting.zsh
 source ~/.zsh.d/functions/history-substring-search.zsh
 source ~/.zsh.d/functions/_convoke
@@ -133,14 +133,8 @@ if [ -d ~/.opam ]; then
     eval `opam config env`
 fi
 
-if [ -f /usr/bin/aws_zsh_completer.sh ] ; then
-    source /usr/bin/aws_zsh_completer.sh
-fi
-if [ -f /usr/local/bin/aws_zsh_completer.sh ] ; then
-    source /usr/local/bin/aws_zsh_completer.sh
-fi
-if [ -f /usr/local/bin/aws_zsh_completer ] ; then
-    complete -C '/usr/local/bin/aws_completer' aws
+if which aws_completer >/dev/null 2>*&1 ; then
+    complete -C $(which aws_completer) aws
 fi
 export LESS='-i -R --silent'
 export MORE='-d'
@@ -212,7 +206,7 @@ if [[ -f /etc/environment ]] ; then
 fi
 
 if [[ -f /etc/oracle_env ]] ; then
-    source /etc/oracle_env 
+    source /etc/oracle_env
 fi
 
 # Mac conditionals - required to run upholstery commands on mac
@@ -220,4 +214,8 @@ if [ "$(uname 2> /dev/null)" = "Darwin" ]; then
     export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
 fi
 export XAUTHORITY=$HOME/.Xauthority
-cd ~
+
+if [[ -f ~/.local/bin/env ]]; then
+    source ~/.local/bin/env
+    export PATH=~/.local/bin:$PATH
+fi
