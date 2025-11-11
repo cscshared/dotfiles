@@ -133,7 +133,7 @@ if [ -d ~/.opam ]; then
     eval `opam config env`
 fi
 
-if which aws_completer >/dev/null 2>*&1 ; then
+if which aws_completer >/dev/null 2>&1 ; then
     complete -C $(which aws_completer) aws
 fi
 export LESS='-i -R --silent'
